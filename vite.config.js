@@ -25,13 +25,17 @@ export default defineConfig(({ command, mode }) => {
       copy({
         targets: [
           {
-            src: ["src/theme/*"],
+            src: ["src/theme/**/*"],
             dest: "./",
+            rename: { stripBase: 2 },
           },
           {
             src: ["src/components/*/*.php"],
             dest: "./components/",
-            rename: (name, extension) => `${name}/main.${extension}`,
+            rename: (name, extension) => ({
+              stripBase: true,
+              name: `${name}/main.${extension}`,
+            }),
           },
           {
             src: ["src/components/*/partials/*.php"],
@@ -43,7 +47,10 @@ export default defineConfig(({ command, mode }) => {
                 (dirName) => dirName === "components"
               );
 
-              return `${dirNames[i + 1]}/partials/${name}.${extension}`;
+              return {
+                stripBase: true,
+                name: `${dirNames[i + 1]}/partials/${name}.${extension}`,
+              };
             },
           },
         ],
